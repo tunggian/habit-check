@@ -2,6 +2,15 @@
 
 习惯打卡是一款 Android 应用。用每周打卡表记录习惯，在桌面小组件里查看本周进度，也可以直接在小组件上打卡。
 
+## 界面截图
+
+每周打卡与月度统计。截图使用演示数据。
+
+<p>
+  <img src="docs/screenshots/weekly.png" alt="每周打卡页，显示三项习惯和本周完成记录" width="280">
+  <img src="docs/screenshots/statistics.png" alt="统计页，显示累计打卡次数、最长连续记录和月度热力图" width="280">
+</p>
+
 ## 功能
 
 - 按周查看打卡记录，整理和归档习惯。
