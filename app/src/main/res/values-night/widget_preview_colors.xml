@@ -1,0 +1,5 @@
+<resources>
+    <color name="widget_preview_surface">#172232</color>
+    <color name="widget_preview_ink">#EAF1FF</color>
+    <color name="widget_preview_secondary">#B6C6DA</color>
+</resources>

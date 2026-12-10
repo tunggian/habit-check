@@ -1,0 +1,1 @@
+Launcher artwork uses the Calendar Month glyph from Google Material Icons (Apache License 2.0): https://github.com/google/material-design-icons

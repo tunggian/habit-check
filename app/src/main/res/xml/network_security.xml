@@ -1,0 +1,4 @@
+<network-security-config>
+    <!-- The WebDAV client restricts cleartext requests to LAN addresses. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
