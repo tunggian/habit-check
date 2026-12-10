@@ -4,11 +4,12 @@
 
 ## 界面截图
 
-每周打卡与月度统计。截图使用演示数据。
+每周打卡、月度统计和设置。截图使用演示数据。
 
 <p>
-  <img src="docs/screenshots/weekly.png" alt="每周打卡页，显示三项习惯和本周完成记录" width="280">
-  <img src="docs/screenshots/statistics.png" alt="统计页，显示累计打卡次数、最长连续记录和月度热力图" width="280">
+  <img src="docs/screenshots/weekly.png" alt="每周打卡页，显示三项习惯和本周完成记录" width="230">
+  <img src="docs/screenshots/statistics.png" alt="统计页，显示累计打卡次数、最长连续记录和月度热力图" width="230">
+  <img src="docs/screenshots/settings.png" alt="设置页，显示打卡声效、习惯分类、WebDAV 云端备份和本地备份" width="230">
 </p>
 
 ## 功能
