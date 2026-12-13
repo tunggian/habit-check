@@ -133,7 +133,7 @@ private fun WidgetContent(data: HabitState, today: LocalDate) {
     val habits = data.active
     val openApp = actionStartActivity<MainActivity>()
 
-    Column(GlanceModifier.fillMaxSize().background(colors.surface).cornerRadius(22.dp).clickable(openApp)
+    Column(GlanceModifier.fillMaxSize().background(colors.surface).cornerRadius(22.dp)
         .padding(horizontal = padding, vertical = verticalPadding)) {
         Row(
             GlanceModifier.fillMaxWidth().height(headingHeight).clickable(openApp)
@@ -155,7 +155,7 @@ private fun WidgetContent(data: HabitState, today: LocalDate) {
         } else {
             WidgetWeekHeader(days, today, dense, colors, openApp)
             val available = LocalSize.current.height - verticalPadding * 2f - headingHeight - weekHeight
-            // Keep the unused area outside the collection view so the panel can receive taps there.
+            // Keep navigation off the ancestors of the check cells in both layouts.
             if (habits.size <= 8 && rowHeight * habits.size.toFloat() <= available) {
                 Column(GlanceModifier.fillMaxWidth()) {
                     for (habit in habits) {
@@ -198,14 +198,14 @@ private fun WidgetHabitRow(
     habit: Habit, days: List<LocalDate>, today: LocalDate, data: HabitState, dense: Boolean, dark: Boolean,
     colors: WidgetColors, openApp: Action, nameHeight: Dp, rowGap: Dp
 ) {
-    Column(GlanceModifier.fillMaxWidth().clickable(openApp).padding(bottom = rowGap)) {
+    Column(GlanceModifier.fillMaxWidth()) {
         Box(GlanceModifier.fillMaxWidth().height(nameHeight).clickable(openApp)
             .padding(start = 2.dp, bottom = if (dense) 1.dp else 4.dp),
             contentAlignment = Alignment.CenterStart) {
             Text(habit.name, maxLines = 1, style = TextStyle(color = ColorProvider(colors.ink),
                 fontSize = if (dense) 11.sp else 13.sp, fontWeight = FontWeight.Medium))
         }
-        WidgetHabitDays(habit, days, today, data, dense, dark, openApp)
+        WidgetHabitDays(habit, days, today, data, dense, dark, rowGap)
     }
 }
 
@@ -217,7 +217,7 @@ private fun WidgetHabitDays(
     data: HabitState,
     dense: Boolean,
     dark: Boolean,
-    openApp: Action
+    rowGap: Dp
 ) {
     val palette = habitColorScheme(dark)
     Row(GlanceModifier.fillMaxWidth()) {
@@ -226,16 +226,17 @@ private fun WidgetHabitDays(
             val current = day == today
             val future = day > today
             val status = if (checked) "已打卡" else if (future) "尚未到达" else "未打卡"
-            val action = if (current) actionRunCallback<ToggleWidgetCheck>(
+            // The displayed week can outlive midnight. The callback checks the date at tap time.
+            val action = actionRunCallback<ToggleWidgetCheck>(
                 actionParametersOf(habitKey to habit.id, dateKey to day.toEpochDay())
-            ) else openApp
+            )
             val background = palette.checkFill(checked, current, !future)
             val ink = palette.checkInk(checked, !future)
             Box(
-                GlanceModifier.defaultWeight().height(cellHeight(dense))
-                    .padding(horizontal = 2.dp)
+                GlanceModifier.defaultWeight().height(cellHeight(dense) + rowGap)
+                    .padding(bottom = rowGap)
                     .semantics { contentDescription = "${habit.name}，${day.monthValue}月${day.dayOfMonth}日，$status" }
-                    .clickable(action, rippleOverride = if (current) R.drawable.widget_check_press_overlay else 0),
+                    .clickable(action, rippleOverride = R.drawable.widget_check_press_overlay),
                 contentAlignment = Alignment.Center
             ) {
                 Box(GlanceModifier.size(if (dense) 24.dp else 28.dp),
